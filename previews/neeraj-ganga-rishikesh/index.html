@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Neeraj Ganga Heritage Palace — Rishikesh (Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --river: #102026;
+      --river-deep: #0b161b;
+      --mist: #f4f2ec;
+      --stone: #e6e2d8;
+      --brass: #c59b52;
+      --brass-dark: #946f2f;
+      --ink: #1a2124;
+      --muted: #586367;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-family: var(--sans); line-height: 1.62; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .preview-strip {
+      background: var(--river-deep);
+      color: rgba(244, 242, 236, 0.86);
+      font-size: 0.78rem;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(197, 155, 82, 0.25);
+    }
+    .preview-strip a { color: var(--brass); font-weight: 500; white-space: nowrap; border-bottom: 1px solid rgba(197,155,82,0.5); }
+    .wrap { width: min(100% - 2.5rem, 1200px); margin-inline: auto; position: relative; z-index: 4; }
+
+    /* Riverfront Cinema Hero with Canvas Shimmer */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      background: var(--river);
+      color: var(--mist);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .film-bg { position: absolute; inset: 0; overflow: hidden; }
+    .film-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+    .film-slide.is-active { opacity: 1; z-index: 1; }
+    .film-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+    }
+    .film-slide.is-active img {
+      animation: riverPan 10s linear forwards;
+    }
+    @keyframes riverPan {
+      from { transform: scale(1.04) translateY(1.5%); }
+      to   { transform: scale(1.16) translateY(-1.5%); }
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(11,22,27,0.72) 0%, rgba(16,32,38,0.22) 44%, rgba(11,22,27,0.92) 100%);
+    }
+    #ripple-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(244,242,236,0.16);
+    }
+    .brand { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); letter-spacing: 0.04em; line-height: 1.05; }
+    .brand small { display: block; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); margin-top: 0.2rem; }
+    .nav-right { display: flex; gap: 1.75rem; align-items: center; font-size: 0.88rem; }
+    .nav-cta { border: 1px solid var(--brass); color: var(--brass); padding: 0.55rem 1.15rem; white-space: nowrap; transition: background 0.25s, color 0.25s; }
+    .nav-cta:hover { background: var(--brass); color: var(--river-deep); }
+
+    .hero-content { padding: 3.5rem 0 2.75rem; }
+    .eyebrow { margin: 0 0 1rem; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); }
+    .hero h1 {
+      margin: 0 0 1.2rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.7rem, 5.8vw, 4.9rem);
+      line-height: 1.03;
+      max-width: 14ch;
+    }
+    .hero p.lead { margin: 0 0 2rem; max-width: 48ch; color: rgba(244,242,236,0.82); font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+    .btn-brass {
+      display: inline-block;
+      background: var(--brass);
+      color: var(--river-deep);
+      padding: 0.9rem 1.65rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .reel-index { display: flex; gap: 0.55rem; align-items: center; margin-top: 2rem; }
+    .reel-dot {
+      width: 42px; height: 3px; border: none; padding: 0;
+      background: rgba(244,242,236,0.28); cursor: pointer; position: relative; overflow: hidden;
+    }
+    .reel-dot span { position: absolute; inset: 0; background: var(--brass); transform: scaleX(0); transform-origin: left; }
+    .reel-dot.is-active span { animation: bar 6.5s linear forwards; }
+    @keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    section { padding: clamp(4rem, 7.5vw, 6.25rem) 0; }
+    h2 { margin: 0 0 1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.08; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .img-frame { overflow: hidden; aspect-ratio: 4 / 3; background: var(--stone); }
+    .img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+    .img-frame:hover img { transform: scale(1.05); }
+
+    .timeline-band { background: var(--river); color: var(--mist); }
+    .timeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .t-item { border-top: 1px solid rgba(197,155,82,0.5); padding-top: 1.15rem; }
+    .t-item span { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+    .t-item h3 { margin: 0.4rem 0 0.45rem; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+    .t-item p { margin: 0; font-size: 0.9rem; color: rgba(244,242,236,0.74); }
+
+    .book-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    form { background: #fff; border: 1px solid rgba(16,32,38,0.12); padding: 2rem; }
+    form label { display: block; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    form input, form select { width: 100%; padding: 0.72rem; margin-bottom: 1rem; border: 1px solid rgba(16,32,38,0.2); }
+    form button { width: 100%; padding: 0.9rem; background: var(--river); color: var(--mist); border: none; font-weight: 600; cursor: pointer; }
+    form button:hover { background: var(--brass); color: var(--river-deep); }
+
+    footer { background: var(--river-deep); color: rgba(244,242,236,0.62); padding: 1.8rem 0; font-size: 0.82rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { color: var(--brass); }
+
+    @media (max-width: 900px) {
+      .nav-right a:not(.nav-cta) { display: none; }
+      .split, .book-grid { grid-template-columns: 1fr; }
+      .timeline-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .timeline-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-strip">
+    <span>Redesign preview for The Neeraj Ganga Heritage Palace · By Shivam Kumar</span>
+    <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20I%20saw%20the%20Neeraj%20Ganga%20Rishikesh%20preview%20and%20want%20to%20launch%20it." target="_blank" rel="noopener noreferrer">Approve / Talk to Shivam</a>
+  </div>
+
+  <header class="hero">
+    <div class="film-bg" aria-hidden="true">
+      <div class="film-slide is-active"><img src="../../assets/hero-haveli.jpg" alt=""></div>
+      <div class="film-slide"><img src="../../assets/suite-royal.jpg" alt=""></div>
+      <div class="film-slide"><img src="../../assets/dining-terrace.jpg" alt=""></div>
+    </div>
+    <div class="hero-shade"></div>
+    <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <nav>
+        <div class="brand">The Neeraj Ganga<small>Heritage Palace · Rishikesh</small></div>
+        <div class="nav-right">
+          <a href="#stay">Stay</a>
+          <a href="#rhythm">Day by the River</a>
+          <a class="nav-cta" href="https://wa.me/919910063790?text=Namaste%20The%20Neeraj%20Ganga%20Heritage%20Palace%2C%20I%20would%20like%20to%20enquire%20about%20a%20riverfront%20stay." target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap hero-content">
+      <p class="eyebrow">Muni Ki Reti · Directly on the Ganga Ghat</p>
+      <h1>Wake to the sound of the Ganga, steps from Ram Jhula.</h1>
+      <p class="lead">Private river-facing balconies, calm heritage suites, dining overlooking the Himalayan foothills, and effortless celebrations right on the water.</p>
+      <div class="hero-actions">
+        <a class="btn-brass" href="https://wa.me/919910063790?text=Namaste%2C%20please%20share%20room%20availability%20at%20The%20Neeraj%20Ganga%20Heritage%20Palace." target="_blank" rel="noopener noreferrer">Check Dates on WhatsApp</a>
+        <a href="#stay" style="border-bottom: 1px solid rgba(244,242,236,0.5); padding-bottom: 0.2rem;">Explore rooms</a>
+      </div>
+      <div class="reel-index">
+        <button class="reel-dot is-active" type="button" data-idx="0" aria-label="Scene 1"><span></span></button>
+        <button class="reel-dot" type="button" data-idx="1" aria-label="Scene 2"><span></span></button>
+        <button class="reel-dot" type="button" data-idx="2" aria-label="Scene 3"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="stay">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow" style="color: var(--brass-dark);">Stay · Muni Ki Reti</p>
+        <h2>Heritage architecture resting straight on the riverbank.</h2>
+        <p style="color: var(--muted);">
+          Not a few lanes back — directly on the Ganga. Spacious rooms and suites with private balconies let guests watch the morning light drift across the river and walk effortlessly to Ram Jhula and the ghats.
+        </p>
+      </div>
+      <div class="img-frame reveal"><img src="../../assets/suite-royal.jpg" alt="River-facing heritage suite"></div>
+    </div>
+  </section>
+
+  <section class="timeline-band" id="rhythm">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">A Day at The Palace</p>
+        <h2>Calm mornings, sacred dusk &amp; gatherings by the river.</h2>
+      </div>
+      <div class="timeline-grid">
+        <div class="t-item reveal">
+          <span>Morning</span>
+          <h3>Ganga Views</h3>
+          <p>Step onto your private balcony with morning tea facing the river and foothills.</p>
+        </div>
+        <div class="t-item reveal">
+          <span>Midday</span>
+          <h3>Walk to Ram Jhula</h3>
+          <p>Ghats, cafes, and iconic bridges within easy walking distance from our doors.</p>
+        </div>
+        <div class="t-item reveal">
+          <span>Evening</span>
+          <h3>Riverfront Dining</h3>
+          <p>Wholesome vegetarian and multi-cuisine dining designed for peaceful evenings.</p>
+        </div>
+        <div class="t-item reveal">
+          <span>Celebrations</span>
+          <h3>Private Events</h3>
+          <p>Intimate weddings, retreats, and family gatherings hosted right by the Ganga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap book-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="color: var(--brass-dark);">Direct Reservations</p>
+        <h2>Speak straight with our Rishikesh desk.</h2>
+        <p style="color: var(--muted);">
+          NH58, Badrinath Highway, Muni Ki Reti, Rishikesh – 249137, Uttarakhand<br>
+          <strong>+91 99100 63790</strong> · +91 95208 66505<br>
+          reservations@theneerajgangaheritagepalace.com
+        </p>
+      </div>
+      <form class="reveal" id="rg-form">
+        <label for="gname">Your Name</label>
+        <input id="gname" type="text" placeholder="Full name" required>
+        <label for="gdate">Arrival Date</label>
+        <input id="gdate" type="date" required>
+        <label for="gtype">Enquiry For</label>
+        <select id="gtype">
+          <option>River-Facing Suite / Room</option>
+          <option>Family Stay</option>
+          <option>Wedding / Retreat Celebration</option>
+        </select>
+        <button type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Private redesign concept prepared for The Neeraj Ganga Heritage Palace by Shivam Kumar. Demo imagery shown; replaced with real property photos before launch.</span>
+      <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20let%27s%20launch%20the%20Neeraj%20Ganga%20website." target="_blank" rel="noopener noreferrer">Message Shivam (+91 9142841324)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".film-slide"));
+      const dots = Array.from(document.querySelectorAll(".reel-dot"));
+      let idx = 0, t;
+      function show(n) {
+        idx = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+        dots.forEach((d, i) => { d.classList.remove("is-active"); void d.offsetWidth; if (i === idx) d.classList.add("is-active"); });
+        clearTimeout(t);
+        t = setTimeout(() => show(idx + 1), 6500);
+      }
+      dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.idx))));
+      show(0);
+
+      // Gentle river light ripple lines on Canvas
+      const c = document.getElementById("ripple-canvas");
+      const ctx = c.getContext("2d");
+      let w, h, tick = 0;
+      function size() { w = c.width = c.parentElement.offsetWidth; h = c.height = c.parentElement.offsetHeight; }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        tick += 0.008;
+        ctx.strokeStyle = "rgba(197, 155, 82, 0.22)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          const base = h * (0.68 + i * 0.055);
+          for (let x = 0; x <= w; x += 28) {
+            const y = base + Math.sin(x * 0.008 + tick + i) * 7 + Math.cos(x * 0.015 - tick * 0.7) * 3;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      }
+      size(); draw(); window.addEventListener("resize", size);
+
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }), { threshold: 0.14 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      document.getElementById("rg-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = `Namaste The Neeraj Ganga Heritage Palace,\nName: ${document.getElementById("gname").value}\nArrival: ${document.getElementById("gdate").value}\nEnquiry: ${document.getElementById("gtype").value}`;
+        window.open("https://wa.me/919910063790?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>

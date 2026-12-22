@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Heritage Hotel &amp; Resort — Lucknow (Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --alabaster: #f8f3ea;
+      --plum: #201b1e;
+      --plum-deep: #151113;
+      --champagne: #b68d40;
+      --muted: #655b58;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--alabaster); color: var(--plum); font-family: var(--sans); line-height: 1.62; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .preview-strip {
+      background: var(--plum-deep);
+      color: rgba(248,243,234,0.88);
+      font-size: 0.78rem;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .preview-strip a { color: #dfb86b; font-weight: 500; white-space: nowrap; border-bottom: 1px solid rgba(223,184,107,0.45); }
+    .wrap { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
+
+    header.nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.45rem 0;
+      border-bottom: 1px solid rgba(32,27,30,0.12);
+    }
+    .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
+    .brand span { color: var(--champagne); font-style: italic; }
+    .nav-cta { background: var(--plum); color: var(--alabaster); padding: 0.6rem 1.25rem; font-size: 0.88rem; white-space: nowrap; }
+    .nav-cta:hover { background: var(--champagne); color: var(--plum-deep); }
+
+    /* Arch-masked film aperture hero (Nawabi Lucknow motif) */
+    .hero {
+      padding: clamp(2.5rem, 5.5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: #8c6927; margin: 0 0 1rem; font-weight: 500; }
+    .hero h1 {
+      margin: 0 0 1.25rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+      line-height: 1.05;
+    }
+    .hero p { margin: 0 0 2rem; color: var(--muted); max-width: 44ch; font-size: 1.03rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn-plum { background: var(--plum); color: var(--alabaster); padding: 0.9rem 1.65rem; font-weight: 500; font-size: 0.92rem; }
+    .btn-line { border: 1px solid var(--plum); padding: 0.9rem 1.5rem; font-size: 0.92rem; }
+
+    .arch-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 260px 260px 4px 4px;
+      overflow: hidden;
+      background: var(--plum);
+      animation: archExpand 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes archExpand {
+      from { transform: scale(0.92) translateY(20px); opacity: 0.5; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .arch-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.3s ease;
+    }
+    .arch-slide.is-active { opacity: 1; }
+    .arch-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: archZoom 9s ease-in-out infinite alternate;
+    }
+    @keyframes archZoom { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+
+    .ribbon {
+      background: var(--plum);
+      color: #dfb86b;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.9rem 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .ribbon-track { display: inline-flex; gap: 2.5rem; animation: slideRibbon 26s linear infinite; }
+    @keyframes slideRibbon { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    section { padding: clamp(4rem, 7vw, 6rem) 0; }
+    h2 { margin: 0 0 1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; }
+
+    /* Dual Property Switcher */
+    .switcher { display: inline-flex; border: 1px solid rgba(32,27,30,0.2); margin: 1.5rem 0 2.5rem; }
+    .switch-btn { background: none; border: none; padding: 0.78rem 1.5rem; font-size: 0.92rem; cursor: pointer; color: var(--muted); }
+    .switch-btn.is-active { background: var(--plum); color: var(--alabaster); }
+    .prop-panel { display: none; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; animation: fadeUp 0.5s ease; }
+    .prop-panel.is-active { display: grid; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .prop-panel img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+
+    .wedding-band { background: var(--plum); color: var(--alabaster); }
+    .w-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    form { background: rgba(248,243,234,0.06); border: 1px solid rgba(223,184,107,0.3); padding: 2rem; }
+    form label { display: block; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: #dfb86b; margin-bottom: 0.3rem; }
+    form input, form select { width: 100%; padding: 0.74rem; margin-bottom: 1rem; background: rgba(21,17,19,0.7); border: 1px solid rgba(248,243,234,0.22); color: var(--alabaster); }
+    form button { width: 100%; padding: 0.9rem; background: #dfb86b; color: var(--plum-deep); border: none; font-weight: 600; cursor: pointer; }
+
+    footer { background: var(--plum-deep); color: rgba(248,243,234,0.6); font-size: 0.82rem; padding: 1.75rem 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { color: #dfb86b; }
+
+    @media (max-width: 860px) {
+      .hero, .prop-panel.is-active, .w-grid { grid-template-columns: 1fr; }
+      .arch-stage { max-width: 420px; margin-inline: auto; width: 100%; }
+      .switcher { width: 100%; }
+      .switch-btn { flex: 1; padding: 0.7rem 0.6rem; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-strip">
+    <span>Redesign preview for The Heritage Hotel Lucknow · By Shivam Kumar</span>
+    <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20I%20saw%20the%20Lucknow%20Heritage%20Hotel%20preview%20and%20want%20to%20launch%20it." target="_blank" rel="noopener noreferrer">Approve / Talk to Shivam</a>
+  </div>
+
+  <div class="wrap">
+    <header class="nav-bar">
+      <div class="brand">The Heritage <span>Lucknow</span></div>
+      <a class="nav-cta" href="https://wa.me/917275777705?text=Namaste%20The%20Heritage%20Hotel%20Lucknow%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20or%20events." target="_blank" rel="noopener noreferrer">WhatsApp Booking</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">10 Years of Service · Kursi Road &amp; Charbagh</p>
+        <h1>Nawabi warmth for stays, weddings &amp; grand gatherings.</h1>
+        <p>Two distinct Lucknow addresses — a tranquil resort for destination weddings on Kursi Road, and a refined city hotel moments from Charbagh Railway Station.</p>
+        <div class="btn-row">
+          <a class="btn-plum" href="#enquiry">Book Room or Event</a>
+          <a class="btn-line" href="#properties">Explore Both Addresses</a>
+        </div>
+      </div>
+
+      <div class="arch-stage" aria-hidden="true">
+        <div class="arch-slide is-active"><img src="../../assets/royal-banquet.jpg" alt=""></div>
+        <div class="arch-slide"><img src="../../assets/suite-royal.jpg" alt=""></div>
+        <div class="arch-slide"><img src="../../assets/dining-terrace.jpg" alt=""></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>Destination Weddings</span><span>✦</span><span>Corporate Events</span><span>✦</span><span>Kursi Road Resort</span><span>✦</span><span>Charbagh City Hotel</span><span>✦</span><span>10 Years in Lucknow</span><span>✦</span>
+      <span>Destination Weddings</span><span>✦</span><span>Corporate Events</span><span>✦</span><span>Kursi Road Resort</span><span>✦</span><span>Charbagh City Hotel</span><span>✦</span><span>10 Years in Lucknow</span><span>✦</span>
+    </div>
+  </div>
+
+  <section id="properties">
+    <div class="wrap">
+      <p class="kicker">Two Addresses</p>
+      <h2>Choose your Lucknow stay.</h2>
+
+      <div class="switcher" role="tablist">
+        <button class="switch-btn is-active" type="button" data-prop="resort">Kursi Road Resort</button>
+        <button class="switch-btn" type="button" data-prop="hotel">Charbagh Hotel</button>
+      </div>
+
+      <div class="prop-panel is-active" id="prop-resort">
+        <img src="../../assets/royal-banquet.jpg" alt="Wedding lawn and heritage resort celebration">
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 400; margin: 0 0 0.7rem;">The Heritage Hotel &amp; Resort</h3>
+          <p style="color: var(--muted);">Set away from city noise on Kursi Road — designed for destination weddings, family celebrations, corporate offsites, and peaceful weekend escapes.</p>
+          <a class="btn-plum" style="display:inline-block; margin-top: 1.25rem;" href="https://wa.me/917275777705?text=Namaste%2C%20please%20share%20wedding%20and%20resort%20booking%20details%20for%20Kursi%20Road%20Lucknow." target="_blank" rel="noopener noreferrer">Ask Resort Dates on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="prop-panel" id="prop-hotel">
+        <img src="../../assets/suite-royal.jpg" alt="Hotel room near Charbagh station">
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 400; margin: 0 0 0.7rem;">Hotel Heritage, Charbagh</h3>
+          <p style="color: var(--muted);">Located right in the heart of Lucknow, minutes from Charbagh Railway Station — ideal for business travellers, families, and quick city visits.</p>
+          <a class="btn-plum" style="display:inline-block; margin-top: 1.25rem;" href="https://wa.me/917275777705?text=Namaste%2C%20please%20share%20room%20availability%20for%20Hotel%20Heritage%20Charbagh%20Lucknow." target="_blank" rel="noopener noreferrer">Ask Room Tariff on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wedding-band" id="enquiry">
+    <div class="wrap w-grid">
+      <div>
+        <p class="kicker" style="color: #dfb86b;">Direct WhatsApp Desk</p>
+        <h2>Instant room &amp; wedding date enquiries.</h2>
+        <p style="color: rgba(248,243,234,0.78);">
+          Kursi Road Resort &amp; Charbagh Hotel, Lucknow<br>
+          <strong>+91 72757 77705</strong> · +91 72757 77722<br>
+          theheritagehotelresort@gmail.com
+        </p>
+      </div>
+      <form id="lko-form">
+        <label for="lname">Name</label>
+        <input id="lname" type="text" placeholder="Your name" required>
+        <label for="lprop">Property</label>
+        <select id="lprop">
+          <option>Kursi Road Resort — Wedding / Event</option>
+          <option>Kursi Road Resort — Stay</option>
+          <option>Charbagh Hotel — Room Booking</option>
+        </select>
+        <button type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Private redesign concept prepared for The Heritage Hotel &amp; Resort Lucknow by Shivam Kumar. Sample photos shown; replaced with real property photos before launch.</span>
+      <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20let%27s%20launch%20the%20Lucknow%20Heritage%20Hotel%20website." target="_blank" rel="noopener noreferrer">Message Shivam (+91 9142841324)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".arch-slide"));
+      let i = 0;
+      setInterval(() => {
+        i = (i + 1) % slides.length;
+        slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
+      }, 4800);
+
+      document.querySelectorAll(".switch-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".switch-btn").forEach((x) => x.classList.remove("is-active"));
+          document.querySelectorAll(".prop-panel").forEach((p) => p.classList.remove("is-active"));
+          b.classList.add("is-active");
+          document.getElementById("prop-" + b.dataset.prop).classList.add("is-active");
+        });
+      });
+
+      document.getElementById("lko-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = `Namaste The Heritage Hotel Lucknow,\nName: ${document.getElementById("lname").value}\nEnquiry: ${document.getElementById("lprop").value}`;
+        window.open("https://wa.me/917275777705?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
