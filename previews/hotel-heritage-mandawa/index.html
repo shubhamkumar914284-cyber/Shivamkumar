@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Heritage Mandawa — Shekhawati Heritage Stay (Preview)</title>
+  <meta name="description" content="Private redesign preview for Hotel Heritage Mandawa, Subhash Chowk, Mandawa, Rajasthan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #1c1c1c;
+      --charcoal-deep: #121110;
+      --cream: #faf6f0;
+      --cream-warm: #f1e9dc;
+      --gold: #c5a059;
+      --gold-dark: #947131;
+      --ink: #24211d;
+      --muted: #655d52;
+      --rule: rgba(28, 28, 28, 0.14);
+      --rule-light: rgba(250, 246, 240, 0.18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    /* Top Preview Bar (for owner to approve & contact Shivam) */
+    .preview-strip {
+      position: relative;
+      z-index: 60;
+      background: var(--charcoal-deep);
+      color: rgba(250, 246, 240, 0.88);
+      font-size: 0.78rem;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+    }
+    .preview-strip a {
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.5);
+    }
+
+    .wrap { width: min(100% - 2.5rem, 1220px); margin-inline: auto; }
+
+    /* CINEMA HERO (Replaces broken 2010 Adobe Flash hero) */
+    .cinema-hero {
+      position: relative;
+      min-height: 92vh;
+      background: var(--charcoal-deep);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .reel-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .reel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity;
+    }
+
+    .reel-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .reel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      will-change: transform;
+    }
+
+    /* Different cinema camera moves per slide */
+    .reel-slide[data-move="zoom-in"].is-active img {
+      animation: camZoomIn 9s linear forwards;
+    }
+    .reel-slide[data-move="pan-right"].is-active img {
+      animation: camPanRight 9s linear forwards;
+    }
+    .reel-slide[data-move="zoom-out"].is-active img {
+      animation: camZoomOut 9s linear forwards;
+    }
+    .reel-slide[data-move="pan-left"].is-active img {
+      animation: camPanLeft 9s linear forwards;
+    }
+    .cinema-hero.is-paused .reel-slide img {
+      animation-play-state: paused;
+    }
+
+    @keyframes camZoomIn {
+      from { transform: scale(1.02) translate3d(0, 0, 0); }
+      to   { transform: scale(1.15) translate3d(0, -1.5%, 0); }
+    }
+    @keyframes camPanRight {
+      from { transform: scale(1.12) translate3d(-2%, 0, 0); }
+      to   { transform: scale(1.12) translate3d(2%, -1%, 0); }
+    }
+    @keyframes camZoomOut {
+      from { transform: scale(1.16) translate3d(0, 1%, 0); }
+      to   { transform: scale(1.03) translate3d(0, 0, 0); }
+    }
+    @keyframes camPanLeft {
+      from { transform: scale(1.12) translate3d(2%, -1%, 0); }
+      to   { transform: scale(1.12) translate3d(-2%, 0, 0); }
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at center, rgba(18, 17, 16, 0.08) 0%, rgba(18, 17, 16, 0.62) 100%),
+        linear-gradient(to bottom, rgba(18, 17, 16, 0.72) 0%, rgba(18, 17, 16, 0.16) 42%, rgba(18, 17, 16, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle warm sunlit golden dust canvas */
+    #dust-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Header inside Hero */
+    .site-nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-main {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.22rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: rgba(250, 246, 240, 0.88);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .nav-btn:hover {
+      background: var(--gold);
+      color: var(--charcoal-deep) !important;
+    }
+
+    /* Hero Content & Film Controls */
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1.15rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      margin: 0 0 1.1rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      line-height: 1.02;
+      max-width: 14ch;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-scene-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .scene-caption {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: rgba(250, 246, 240, 0.88);
+      min-height: 1.6em;
+      transition: opacity 0.4s ease;
+    }
+
+    .reel-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .reel-bars {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .reel-bar {
+      position: relative;
+      width: 48px;
+      height: 3px;
+      background: rgba(250, 246, 240, 0.26);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .reel-bar span {
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .reel-bar.is-done span { transform: scaleX(1); }
+    .reel-bar.is-active span {
+      animation: barFill 7.5s linear forwards;
+    }
+    .cinema-hero.is-paused .reel-bar.is-active span {
+      animation-play-state: paused;
+    }
+
+    @keyframes barFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    .play-toggle {
+      background: rgba(18, 17, 16, 0.55);
+      border: 1px solid rgba(250, 246, 240, 0.32);
+      color: var(--cream);
+      padding: 0.38rem 0.78rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .play-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Direct Stay Bar */
+    .booking-bar {
+      margin-top: 2rem;
+      background: rgba(250, 246, 240, 0.96);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 1rem;
+      padding: 1.05rem 1.35rem;
+      align-items: end;
+      border-top: 2px solid var(--gold);
+    }
+    .booking-bar label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.28rem;
+    }
+    .booking-bar input,
+    .booking-bar select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(28, 28, 28, 0.24);
+      padding: 0.42rem 0;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .booking-bar button {
+      background: var(--charcoal);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 1.65rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .booking-bar button:hover {
+      background: var(--gold);
+      color: var(--charcoal-deep);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .curtain {
+      overflow: hidden;
+      position: relative;
+    }
+    .curtain img {
+      transform: scale(1.08);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .curtain.is-visible img {
+      transform: scale(1);
+    }
+    .curtain:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Sections */
+    section { padding: clamp(4rem, 7.5vw, 6.75rem) 0; }
+    .section-kicker {
+      display: inline-block;
+      margin: 0 0 0.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.15rem, 4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .facts-row {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .facts-row strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+    .facts-row span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Rooms interactive tabs */
+    .rooms-band { background: var(--cream-warm); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.75rem;
+      border-bottom: 1px solid var(--rule);
+      margin: 2rem 0 2.5rem;
+    }
+    .room-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 0;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .room-tab.is-active {
+      color: var(--charcoal);
+      border-bottom-color: var(--gold-dark);
+    }
+    .room-panel {
+      display: none;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: center;
+      animation: panelFade 0.5s ease;
+    }
+    .room-panel.is-active { display: grid; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .room-panel img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .room-features {
+      list-style: none;
+      padding: 0;
+      margin: 1.35rem 0 1.85rem;
+      display: grid;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .room-features li::before {
+      content: "— ";
+      color: var(--gold-dark);
+    }
+    .btn-dark {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 0.85rem 1.6rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-dark:hover { background: var(--gold); color: var(--charcoal-deep); }
+
+    /* Dining Dark Band */
+    .dining-band {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+    .dining-band .section-kicker { color: var(--gold); }
+    .dining-band p { color: rgba(250, 246, 240, 0.78); }
+
+    /* Experiences horizontal filmstrip */
+    .exp-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .exp-card {
+      border-top: 1px solid var(--gold-dark);
+      padding-top: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+    .exp-card:hover { transform: translateY(-4px); }
+    .exp-card h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+    }
+    .exp-card p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+    /* Footer / Contact */
+    .contact-band {
+      background: var(--charcoal-deep);
+      color: var(--cream);
+      padding: clamp(3.75rem, 7vw, 5.75rem) 0 2.5rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .contact-band .section-kicker { color: var(--gold); }
+    .contact-band a.cta-gold {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: var(--gold);
+      color: var(--charcoal-deep);
+      padding: 0.9rem 1.7rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .contact-info { display: grid; gap: 0.85rem; font-size: 0.95rem; color: rgba(250, 246, 240, 0.82); }
+    .contact-info strong { color: var(--cream); display: block; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.18rem; }
+    .foot-note {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: rgba(250, 246, 240, 0.56);
+    }
+    .foot-note a { color: var(--gold); }
+
+    @media (max-width: 920px) {
+      .nav-links a:not(.nav-btn) { display: none; }
+      .booking-bar { grid-template-columns: 1fr 1fr; }
+      .booking-bar button { grid-column: span 2; }
+      .story-grid, .room-panel.is-active, .contact-grid { grid-template-columns: 1fr; }
+      .exp-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .booking-bar { grid-template-columns: 1fr; }
+      .booking-bar button { grid-column: span 1; }
+      .facts-row { grid-template-columns: 1fr 1fr; }
+      .brand-main { font-size: 1.15rem; }
+      .nav-btn { padding: 0.45rem 0.75rem; font-size: 0.8rem; }
+      .reel-bar { width: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-strip">
+    <span>Redesign preview for Hotel Heritage Mandawa · Prepared by Shivam Kumar</span>
+    <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20we%20saw%20the%20Hotel%20Heritage%20Mandawa%20preview%20and%20want%20to%20discuss%20making%20it%20live." target="_blank" rel="noopener noreferrer">Approve / Talk to Shivam</a>
+  </div>
+
+  <!-- Full-bleed animated Cinema Hero (Replaces dead 2010 Adobe Flash box) -->
+  <header class="cinema-hero" id="cinema">
+    <div class="reel-layer" aria-hidden="true">
+      <div class="reel-slide is-active" data-move="zoom-in" data-caption="Dusk arrives over Shekhawati — welcome to Hotel Heritage Mandawa.">
+        <img src="../../assets/hero-haveli.jpg" alt="">
+      </div>
+      <div class="reel-slide" data-move="pan-right" data-caption="Thirty spacious suites framed by Rajasthani frescoes and miniature art.">
+        <img src="../../assets/suite-royal.jpg" alt="">
+      </div>
+      <div class="reel-slide" data-move="zoom-out" data-caption="Candlelit Rajasthani and continental evenings at Rasila.">
+        <img src="../../assets/dining-terrace.jpg" alt="">
+      </div>
+      <div class="reel-slide" data-move="pan-left" data-caption="Private celebrations, folk music, and camel safaris across Mandawa.">
+        <img src="../../assets/royal-banquet.jpg" alt="">
+      </div>
+    </div>
+    <div class="cinema-vignette"></div>
+    <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <nav class="site-nav">
+        <a class="brand" href="#cinema">
+          <span class="brand-main">Hotel Heritage</span>
+          <span class="brand-sub">Mandawa · Shekhawati</span>
+        </a>
+        <div class="nav-links">
+          <a href="#story">Haveli</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#dining">Rasila</a>
+          <a href="#experiences">Experiences</a>
+          <a class="nav-btn" href="https://wa.me/919462348318?text=Namaste%20Hotel%20Heritage%20Mandawa%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability." target="_blank" rel="noopener noreferrer">Reserve on WhatsApp</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">Subhash Chowk · Mandawa, Rajasthan</p>
+      <h1 class="hero-title">Frescoes, quiet courtyards, and Rajasthani warmth.</h1>
+
+      <div class="hero-scene-meta">
+        <div class="scene-caption" id="scene-caption">Dusk arrives over Shekhawati — welcome to Hotel Heritage Mandawa.</div>
+        <div class="reel-controls">
+          <div class="reel-bars" role="tablist" aria-label="Hero showcase scenes">
+            <button class="reel-bar is-active" type="button" data-index="0" aria-label="Scene 1"><span></span></button>
+            <button class="reel-bar" type="button" data-index="1" aria-label="Scene 2"><span></span></button>
+            <button class="reel-bar" type="button" data-index="2" aria-label="Scene 3"><span></span></button>
+            <button class="reel-bar" type="button" data-index="3" aria-label="Scene 4"><span></span></button>
+          </div>
+          <button class="play-toggle" id="reel-toggle" type="button">Pause</button>
+        </div>
+      </div>
+
+      <form class="booking-bar" id="mandawa-book">
+        <div>
+          <label for="checkin">Check-in Date</label>
+          <input id="checkin" type="date" required>
+        </div>
+        <div>
+          <label for="nights">Nights</label>
+          <select id="nights">
+            <option>1 Night</option>
+            <option selected>2 Nights</option>
+            <option>3 Nights</option>
+            <option>4+ Nights</option>
+          </select>
+        </div>
+        <div>
+          <label for="category">Room Category</label>
+          <select id="category">
+            <option>Heritage Suite</option>
+            <option selected>Deluxe Room</option>
+            <option>Standard Room</option>
+          </select>
+        </div>
+        <div>
+          <label for="plan">Meal Plan</label>
+          <select id="plan">
+            <option>EP (Room Only)</option>
+            <option selected>MAP (Breakfast + 1 Meal)</option>
+            <option>AP (All Meals)</option>
+          </select>
+        </div>
+        <button type="submit">Check Availability</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- The Haveli -->
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="reveal">
+        <p class="section-kicker">The Heritage Haveli</p>
+        <h2>An oasis of painted walls, 170 km from Jaipur.</h2>
+        <p style="color: var(--muted); max-width: 52ch;">
+          Spread across 3,000 square yards at Subhash Chowk, Hotel Heritage Mandawa brings Shekhawati's frescoed past together with modern bath comforts and round-the-clock hospitality for domestic and international travellers.
+        </p>
+        <div class="facts-row">
+          <div>
+            <strong>30</strong>
+            <span>Heritage rooms &amp; suites</span>
+          </div>
+          <div>
+            <strong>3,000</strong>
+            <span>Sq. yards campus</span>
+          </div>
+          <div>
+            <strong>12:00</strong>
+            <span>Noon check-in / out</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="curtain reveal">
+        <img src="../../assets/artisan-brass.jpg" alt="Architectural stone and brass craftsmanship in heritage courtyard">
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms & Suites -->
+  <section class="rooms-band" id="rooms">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="section-kicker">Accommodation</p>
+        <h2>Thirty spacious rooms shaped by local craft.</h2>
+      </div>
+
+      <div class="room-tabs reveal" role="tablist">
+        <button class="room-tab is-active" type="button" data-room="suite">Heritage Suites</button>
+        <button class="room-tab" type="button" data-room="deluxe">Deluxe Rooms</button>
+        <button class="room-tab" type="button" data-room="standard">Standard Rooms</button>
+      </div>
+
+      <div class="room-panel is-active" id="room-suite">
+        <div class="curtain is-visible"><img src="../../assets/suite-royal.jpg" alt="Heritage Suite interior"></div>
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 500; margin: 0 0 0.65rem;">Heritage Suites</h3>
+          <p style="color: var(--muted); margin: 0;">Our largest rooms across ground and first floors, finished with Rajasthani miniature paintings, seating corners, and attached modern baths.</p>
+          <ul class="room-features">
+            <li>Available on EP, MAP, and AP meal plans</li>
+            <li>24-hour room service &amp; laundry</li>
+            <li>Direct cable TV &amp; internet access</li>
+            <li>Children under 5 stay complimentary (no extra bed)</li>
+          </ul>
+          <a class="btn-dark" href="https://wa.me/919462348318?text=Namaste%2C%20please%20share%20rates%20and%20availability%20for%20the%20Heritage%20Suite%20at%20Hotel%20Heritage%20Mandawa." target="_blank" rel="noopener noreferrer">Ask Suite Tariff on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="room-panel" id="room-deluxe">
+        <div class="curtain is-visible"><img src="../../assets/artisan-antiques.jpg" alt="Deluxe Room decor aesthetic"></div>
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 500; margin: 0 0 0.65rem;">Deluxe Rooms</h3>
+          <p style="color: var(--muted); margin: 0;">Warm, ethnic interiors ideal for couples and small families exploring the painted havelis of Mandawa and Jhunjhunu.</p>
+          <ul class="room-features">
+            <li>Attached modern bath &amp; hot water</li>
+            <li>Room service, doctor on call &amp; laundry</li>
+            <li>Flexible EP / MAP / AP dining plans</li>
+            <li>Extra bed options for children 5–12 yrs (25%) &amp; 12+ (35%)</li>
+          </ul>
+          <a class="btn-dark" href="https://wa.me/919462348318?text=Namaste%2C%20please%20share%20rates%20and%20availability%20for%20a%20Deluxe%20Room%20at%20Hotel%20Heritage%20Mandawa." target="_blank" rel="noopener noreferrer">Ask Deluxe Tariff on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="room-panel" id="room-standard">
+        <div class="curtain is-visible"><img src="../../assets/hero-haveli.jpg" alt="Hotel Heritage Mandawa exterior ambiance"></div>
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 500; margin: 0 0 0.65rem;">Standard Rooms</h3>
+          <p style="color: var(--muted); margin: 0;">Comfortable heritage accommodation designed for solo travellers, touring groups, and Shekhawati road-trippers looking for genuine value.</p>
+          <ul class="room-features">
+            <li>Clean, quiet rooms with attached modern bath</li>
+            <li>Parking &amp; travel desk assistance</li>
+            <li>Guided haveli tour &amp; safari coordination</li>
+            <li>Direct booking discounts available</li>
+          </ul>
+          <a class="btn-dark" href="https://wa.me/919462348318?text=Namaste%2C%20please%20share%20rates%20and%20availability%20for%20a%20Standard%20Room%20at%20Hotel%20Heritage%20Mandawa." target="_blank" rel="noopener noreferrer">Ask Standard Tariff on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rasila Dining -->
+  <section class="dining-band" id="dining">
+    <div class="wrap story-grid">
+      <div class="curtain reveal">
+        <img src="../../assets/dining-terrace.jpg" alt="Candlelight dinner ambiance at Rasila restaurant">
+      </div>
+      <div class="reveal">
+        <p class="section-kicker">Food &amp; Beverage</p>
+        <h2>Rasila — Rajasthani classics &amp; candlelight evenings.</h2>
+        <p>
+          Dine on authentic regional recipes alongside familiar continental dishes, prepared fresh for every meal plan. Reserve a quiet candlelight table in the evening or unwind at our well-stocked bar after a day of touring Mandawa's frescoed lanes.
+        </p>
+        <p style="margin-top: 1.75rem;">
+          <a href="https://wa.me/919462348318?text=Namaste%2C%20I%20would%20like%20to%20enquire%20about%20dining%20and%20candlelight%20dinner%20at%20Rasila." target="_blank" rel="noopener noreferrer" style="color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 0.2rem;">Reserve a table at Rasila &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section id="experiences">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="section-kicker">Shekhawati Recreation</p>
+        <h2>Curated safaris, folk nights &amp; village tours.</h2>
+      </div>
+      <div class="exp-strip">
+        <article class="exp-card reveal">
+          <h3>Camel &amp; Jeep Safaris</h3>
+          <p>Short rides across Mandawa's rural dunes or full-day camel safaris complete with packed lunch, mineral water, and a local guide.</p>
+        </article>
+        <article class="exp-card reveal">
+          <h3>Folk Music &amp; Puppet Shows</h3>
+          <p>Evenings celebrating Rajasthan's living heritage — live folk music, traditional dance, puppetry, and mehendiwali artistry.</p>
+        </article>
+        <article class="exp-card reveal">
+          <h3>Guided Haveli Walks</h3>
+          <p>Explore the centuries-old painted havelis, stepwells, temples, and cenotaphs of Shekhawati with knowledgeable local storytellers.</p>
+        </article>
+        <article class="exp-card reveal">
+          <h3>Horse Rides</h3>
+          <p>Morning and sunset horseback excursions arranged on request through surrounding rural landscapes.</p>
+        </article>
+        <article class="exp-card reveal">
+          <h3>Camping &amp; Group Shows</h3>
+          <p>Spacious open grounds available for group camping, cultural evenings, and destination gatherings.</p>
+        </article>
+        <article class="exp-card reveal">
+          <h3>Direct Guest Support</h3>
+          <p>Parking, in-house laundry, doctor on call, international calling, and instant WhatsApp assistance before arrival.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer class="contact-band" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-kicker">Direct Reservations</p>
+          <h2>Plan your stay in Mandawa directly with us.</h2>
+          <a class="cta-gold" href="https://wa.me/919462348318?text=Namaste%20Hotel%20Heritage%20Mandawa%2C%20I%20would%20like%20to%20book%20a%20stay." target="_blank" rel="noopener noreferrer">WhatsApp +91 9462348318</a>
+        </div>
+        <div class="contact-info reveal">
+          <div><strong>Address</strong>Subhash Chowk, Mandawa – 333704, Jhunjhunu Distt. (Shekhawati), Rajasthan, India</div>
+          <div><strong>Reservations</strong>+91 9462348318 · +91 9414647922 · +91-1592-223742</div>
+          <div><strong>Email</strong>enquiry@hotelheritagemandawa.com · info@hotelheritagemandawa.com</div>
+        </div>
+      </div>
+
+      <div class="foot-note">
+        <span>Private redesign concept prepared for Hotel Heritage Mandawa by Shivam Kumar. Representative heritage photography shown — replaced with your real property photos before launch.</span>
+        <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20let%27s%20launch%20the%20Hotel%20Heritage%20Mandawa%20website%20on%20our%20domain." target="_blank" rel="noopener noreferrer">Message Shivam (+91 9142841324)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Cinema Hero Film Reel (Replaces dead 2010 Adobe Flash hero)
+      const hero = document.getElementById("cinema");
+      const slides = Array.from(document.querySelectorAll(".reel-slide"));
+      const bars = Array.from(document.querySelectorAll(".reel-bar"));
+      const caption = document.getElementById("scene-caption");
+      const toggleBtn = document.getElementById("reel-toggle");
+      let current = 0;
+      let paused = false;
+      let timer;
+
+      function goToSlide(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+        bars.forEach((b, i) => {
+          b.classList.toggle("is-done", i < current);
+          b.classList.remove("is-active");
+          void b.offsetWidth;
+          if (i === current) b.classList.add("is-active");
+        });
+        caption.style.opacity = "0";
+        setTimeout(() => {
+          caption.textContent = slides[current].dataset.caption;
+          caption.style.opacity = "1";
+        }, 260);
+      }
+
+      function scheduleNext() {
+        clearTimeout(timer);
+        if (!paused) {
+          timer = setTimeout(() => {
+            goToSlide(current + 1);
+            scheduleNext();
+          }, 7500);
+        }
+      }
+
+      bars.forEach((bar) => {
+        bar.addEventListener("click", () => {
+          goToSlide(Number(bar.dataset.index));
+          scheduleNext();
+        });
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        paused = !paused;
+        hero.classList.toggle("is-paused", paused);
+        toggleBtn.textContent = paused ? "Play" : "Pause";
+        scheduleNext();
+      });
+
+      scheduleNext();
+
+      // 2. Subtle warm golden dust motes on Canvas
+      const canvas = document.getElementById("dust-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, motes;
+      function initCanvas() {
+        w = canvas.width = hero.offsetWidth;
+        h = canvas.height = hero.offsetHeight;
+        motes = Array.from({ length: 36 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.9 + 0.5,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.25 - 0.06,
+          a: Math.random() * 0.45 + 0.15,
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(218, 184, 114, ${m.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      initCanvas();
+      draw();
+      window.addEventListener("resize", initCanvas);
+
+      // 3. Smooth scroll reveals
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // 4. Interactive Room Tabs
+      document.querySelectorAll(".room-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".room-tab").forEach((t) => t.classList.remove("is-active"));
+          document.querySelectorAll(".room-panel").forEach((p) => p.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          document.getElementById("room-" + tab.dataset.room).classList.add("is-active");
+        });
+      });
+
+      // 5. WhatsApp booking bar
+      document.getElementById("mandawa-book").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = document.getElementById("checkin").value || "upcoming dates";
+        const n = document.getElementById("nights").value;
+        const c = document.getElementById("category").value;
+        const p = document.getElementById("plan").value;
+        const msg = `Namaste Hotel Heritage Mandawa, please share availability & tariff:\n• Check-in: ${d}\n• Duration: ${n}\n• Room: ${c}\n• Meal Plan: ${p}`;
+        window.open("https://wa.me/919462348318?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>

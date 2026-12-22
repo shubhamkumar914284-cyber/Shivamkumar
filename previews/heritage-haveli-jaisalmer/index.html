@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heritage Haveli Jaisalmer — Golden City Retreat (Preview)</title>
+  <meta name="description" content="Private animated redesign preview for Heritage Haveli Jaisalmer, near Jaisalmer Fort, Rajasthan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #171411;
+      --sandstone: #241e18;
+      --dune: #f5ede0;
+      --gold: #d4a14a;
+      --gold-muted: #9e7430;
+      --muted: #6c6153;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--dune);
+      color: var(--obsidian);
+      font-family: var(--sans);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .preview-strip {
+      background: #0f0d0b;
+      color: rgba(245, 237, 224, 0.85);
+      font-size: 0.78rem;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(212, 161, 74, 0.25);
+    }
+    .preview-strip a { color: var(--gold); white-space: nowrap; font-weight: 500; border-bottom: 1px solid rgba(212,161,74,0.45); }
+
+    /* Split Cinema Hero (Completely different from Mandawa) */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      min-height: 88vh;
+      background: var(--obsidian);
+      color: var(--dune);
+    }
+
+    .hero-left {
+      padding: clamp(2rem, 5vw, 4.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(212, 161, 74, 0.22);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+    }
+    .brand small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-mid {
+      padding: 3rem 0;
+    }
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 1rem;
+    }
+    .hero-mid h1 {
+      margin: 0 0 1.25rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+      line-height: 1.07;
+    }
+    .hero-mid p {
+      margin: 0 0 2rem;
+      color: rgba(245, 237, 224, 0.76);
+      max-width: 40ch;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--obsidian);
+      padding: 0.88rem 1.65rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-gold:hover { background: #e3b462; transform: translateY(-2px); }
+
+    .scene-dots {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(245, 237, 224, 0.65);
+    }
+    .scene-dot {
+      width: 28px;
+      height: 2px;
+      background: rgba(245, 237, 224, 0.25);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+    .scene-dot.is-active { width: 48px; background: var(--gold); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 58vh;
+      background: var(--sandstone);
+    }
+    .film-frame {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    .film-frame.is-active {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      z-index: 2;
+    }
+    .film-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: slowDrift 10s ease-in-out infinite alternate;
+    }
+    @keyframes slowDrift {
+      from { transform: scale(1.03) translateY(0); }
+      to   { transform: scale(1.13) translateY(-2%); }
+    }
+
+    /* Smooth animated highlight marquee */
+    .marquee {
+      background: var(--sandstone);
+      color: var(--gold);
+      overflow: hidden;
+      border-top: 1px solid rgba(212, 161, 74, 0.2);
+      border-bottom: 1px solid rgba(212, 161, 74, 0.2);
+      padding: 0.9rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: scrollLeft 28s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollLeft {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .wrap { width: min(100% - 2.5rem, 1180px); margin-inline: auto; }
+    section { padding: clamp(4rem, 7vw, 6.25rem) 0; }
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.1;
+    }
+
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2.75rem;
+    }
+    .chapter {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chapter.is-visible { opacity: 1; transform: translateY(0); }
+    .chapter-img { overflow: hidden; aspect-ratio: 4 / 5; background: #e4d9c8; }
+    .chapter-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .chapter:hover .chapter-img img { transform: scale(1.06); }
+    .chapter h3 { margin: 1.1rem 0 0.35rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    .chapter p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .reserve-band {
+      background: var(--obsidian);
+      color: var(--dune);
+    }
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    form {
+      background: rgba(245, 237, 224, 0.05);
+      border: 1px solid rgba(212, 161, 74, 0.25);
+      padding: 2rem;
+    }
+    form label { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    form input, form select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      background: rgba(23, 20, 17, 0.75);
+      border: 1px solid rgba(245, 237, 224, 0.22);
+      color: var(--dune);
+    }
+    form button {
+      width: 100%;
+      padding: 0.92rem;
+      background: var(--gold);
+      color: var(--obsidian);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0f0d0b;
+      color: rgba(245, 237, 224, 0.6);
+      font-size: 0.82rem;
+      padding: 1.75rem 0;
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .split-hero, .chapters, .reserve-grid { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 1px solid rgba(212,161,74,0.22); }
+      .hero-right { min-height: 46vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-strip">
+    <span>Redesign preview for Heritage Haveli Jaisalmer · Prepared by Shivam Kumar</span>
+    <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20we%20saw%20the%20Heritage%20Haveli%20Jaisalmer%20preview%20and%20want%20to%20launch%20it." target="_blank" rel="noopener noreferrer">Approve / Talk to Shivam</a>
+  </div>
+
+  <header class="split-hero">
+    <div class="hero-left">
+      <div class="hero-top">
+        <div class="brand">Heritage Haveli<small>Jaisalmer · Rajasthan</small></div>
+        <a href="#reserve" style="font-size: 0.85rem; color: var(--gold); border-bottom: 1px solid var(--gold);">Book Direct</a>
+      </div>
+
+      <div class="hero-mid">
+        <p class="kicker">Near Jaisalmer Fort · Dhibba Para</p>
+        <h1>Golden sandstone mornings, minutes from the Fort.</h1>
+        <p>Traditional Rajasthani rooms, rooftop fort-view dining, desert camps, and warm pickup assistance — designed to load instantly on every guest's phone.</p>
+        <a class="btn-gold" href="https://wa.me/918233204619?text=Namaste%20Heritage%20Haveli%20Jaisalmer%2C%20I%20would%20like%20to%20check%20room%20availability." target="_blank" rel="noopener noreferrer">WhatsApp +91 82332 04619</a>
+      </div>
+
+      <div class="scene-dots">
+        <button class="scene-dot is-active" type="button" data-i="0" aria-label="Scene 1"></button>
+        <button class="scene-dot" type="button" data-i="1" aria-label="Scene 2"></button>
+        <button class="scene-dot" type="button" data-i="2" aria-label="Scene 3"></button>
+        <span id="frame-label" style="margin-left: 0.5rem;">01 / Haveli Courtyard</span>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="film-frame is-active" data-label="01 / Haveli Courtyard"><img src="../../assets/hero-haveli.jpg" alt=""></div>
+      <div class="film-frame" data-label="02 / Heritage Suite"><img src="../../assets/suite-royal.jpg" alt=""></div>
+      <div class="film-frame" data-label="03 / Rooftop Dining"><img src="../../assets/dining-terrace.jpg" alt=""></div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Near Jaisalmer Fort</span><span>•</span><span>Rooftop Fort-View Dining</span><span>•</span><span>Desert Camp &amp; Camel Safari</span><span>•</span><span>Rail &amp; Airport Pickup</span><span>•</span><span>Traditional Welcome</span><span>•</span><span>Free High-Speed Wi-Fi</span><span>•</span>
+      <span>Near Jaisalmer Fort</span><span>•</span><span>Rooftop Fort-View Dining</span><span>•</span><span>Desert Camp &amp; Camel Safari</span><span>•</span><span>Rail &amp; Airport Pickup</span><span>•</span><span>Traditional Welcome</span><span>•</span><span>Free High-Speed Wi-Fi</span><span>•</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold-muted);">Stay &amp; Explore</p>
+      <h2>Fifteen years of Golden City hospitality, told properly.</h2>
+      <div class="chapters">
+        <article class="chapter">
+          <div class="chapter-img"><img src="../../assets/suite-royal.jpg" alt="Heritage Room aesthetic"></div>
+          <h3>Heritage Rooms</h3>
+          <p>Traditional Rajasthani furnishings, modern comfort, and quiet rest within walking distance of the railway station.</p>
+        </article>
+        <article class="chapter">
+          <div class="chapter-img"><img src="../../assets/dining-terrace.jpg" alt="Rooftop fort-view dining"></div>
+          <h3>Rooftop Dining</h3>
+          <p>Authentic Rajasthani and multi-cuisine plates served under open skies with glowing views of Jaisalmer Fort.</p>
+        </article>
+        <article class="chapter">
+          <div class="chapter-img"><img src="../../assets/artisan-antiques.jpg" alt="Desert craft and heritage decor"></div>
+          <h3>Desert Camp &amp; Safari</h3>
+          <p>Seamless arrangements for Sam sand dune camps, camel safaris, city walks, and sunset excursions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserve-band" id="reserve">
+    <div class="wrap reserve-grid">
+      <div>
+        <p class="kicker">Direct Booking</p>
+        <h2>Instant WhatsApp inquiries, zero slow pages.</h2>
+        <p style="color: rgba(245,237,224,0.75); max-width: 44ch;">
+          Near Fort Airforce Circle, Dhibba Para, Jaisalmer, Rajasthan 345001<br>
+          Check-in 12:00 PM · Check-out 10:00 AM<br>
+          +91 82332 04619 · heritagehavelihotel@gmail.com
+        </p>
+      </div>
+
+      <form id="jaisalmer-form">
+        <label for="guest">Guest Name</label>
+        <input id="guest" type="text" placeholder="Your name" required>
+        <label for="stay">Interest</label>
+        <select id="stay">
+          <option>Heritage Room Stay</option>
+          <option>Room + Desert Camp Package</option>
+          <option>Camel Safari &amp; City Tour</option>
+        </select>
+        <button type="submit">Send Inquiry on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Private redesign concept for Heritage Haveli Jaisalmer by Shivam Kumar. Representative imagery shown; replaced with real property photos before launch.</span>
+      <a href="https://wa.me/919142841324?text=Namaste%20Shivam%2C%20let%27s%20launch%20the%20Heritage%20Haveli%20Jaisalmer%20website." target="_blank" rel="noopener noreferrer">Message Shivam (+91 9142841324)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const frames = Array.from(document.querySelectorAll(".film-frame"));
+      const dots = Array.from(document.querySelectorAll(".scene-dot"));
+      const label = document.getElementById("frame-label");
+      let i = 0;
+      function show(idx) {
+        i = (idx + frames.length) % frames.length;
+        frames.forEach((f, k) => f.classList.toggle("is-active", k === i));
+        dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
+        label.textContent = frames[i].dataset.label;
+      }
+      dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.i))));
+      setInterval(() => show(i + 1), 5200);
+
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+      }, { threshold: 0.16 });
+      document.querySelectorAll(".chapter").forEach((c) => io.observe(c));
+
+      document.getElementById("jaisalmer-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const g = document.getElementById("guest").value;
+        const s = document.getElementById("stay").value;
+        window.open("https://wa.me/918233204619?text=" + encodeURIComponent(`Namaste Heritage Haveli Jaisalmer, my name is ${g}. I am interested in: ${s}.`), "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
