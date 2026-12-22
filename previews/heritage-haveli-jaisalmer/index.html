@@ -262,8 +262,9 @@
 
     @media (max-width: 900px) {
       .split-hero, .chapters, .reserve-grid { grid-template-columns: 1fr; }
+      .split-hero { min-height: auto; }
       .hero-left { border-right: none; border-bottom: 1px solid rgba(212,161,74,0.22); }
-      .hero-right { min-height: 46vh; }
+      .hero-right { min-height: 0; aspect-ratio: 4 / 3; }
     }
   </style>
 </head>
